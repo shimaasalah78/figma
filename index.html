@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GeniusFusion Dashboard</title>
+  <style>
+    :root {
+      --bg: #f3e8ff;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --brand: #9333ea;
+      --brand-weak: #c2abd8;
+      --shadow: 0 8px 24px rgba(17, 24, 39, .08);
+      --radius: 1rem;
+      --container-max: 1200px;
+    }
+
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    button {
+      font: inherit
+    }
+
+    a {
+      color: inherit
+    }
+
+
+    .main {
+      padding: 16px;
+      margin: 0 auto;
+      max-width: var(--container-max);
+    }
+
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      box-shadow: var(--shadow)
+    }
+
+    .menu-toggle:focus-visible {
+      outline: 2px solid var(--brand)
+    }
+
+    .top-bar h2 {
+      margin: 0;
+      font-size: 1.25rem
+    }
+
+    .buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer
+    }
+
+    .btn.primary {
+      background: var(--brand);
+      color: #fff
+    }
+
+    .btn.secondary {
+      background: var(--brand-weak);
+      color: #111827
+    }
+
+
+    .tabs {
+      display: flex;
+      gap: 18px;
+      border-bottom: 1px solid #d1d5db;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin
+    }
+
+    .tabs button {
+      background: none;
+      border: none;
+      padding: 10px 2px;
+      cursor: pointer;
+      color: #6b7280;
+      white-space: nowrap
+    }
+
+    .tabs button.active {
+      color: var(--brand);
+      border-bottom: 2px solid #706e71;
+      font-weight: 700
+    }
+
+
+    .search-box {
+      margin-bottom: 18px
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff
+    }
+
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .15s ease
+    }
+
+    .card:hover {
+      transform: translateY(-3px)
+    }
+
+    .card img {
+      aspect-ratio: 16/10;
+      object-fit: cover
+    }
+
+    .card .content {
+      padding: 14px
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem
+    }
+
+    .card p {
+      margin: 0;
+      color: #9ca3af;
+      font-size: .88rem
+    }
+
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-w);
+      transform: translateX(-100%);
+      transition: transform .25s ease;
+      z-index: 1000;
+      background: #fff;
+      box-shadow: var(--shadow);
+      border-radius: 0 1.5rem 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      max-height: 100dvh
+    }
+
+    .sidebar.open {
+      transform: translateX(0)
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 18px 10px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .sidebar h1 {
+      color: var(--brand);
+      font-size: 1.25rem;
+      margin: 0
+    }
+
+    .close-sidebar {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px
+    }
+
+    .close-sidebar:focus-visible {
+      outline: 2px solid var(--brand)
+    }
+
+    .sidebar nav {
+      padding: 10px 14px 20px;
+      overflow: auto
+    }
+
+    .sidebar nav a {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-decoration: none;
+      color: #4b5563;
+      padding: 10px 8px;
+      border-radius: 10px
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      color: var(--brand);
+      font-weight: 600;
+      background: #f6f0ff
+    }
+
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+      z-index: 900
+    }
+
+    .backdrop.show {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+
+    @media (max-width:480px) {
+      .buttons {
+        width: 100%;
+        flex-direction: column
+      }
+
+      .btn.secondary {
+        display: none
+      }
+    }
+
+
+    @media (min-width:600px) {
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))
+      }
+    }
+
+
+    @media (min-width:1025px) {
+      body {
+        display: flex
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        transform: none;
+        width: 260px;
+        border-radius: 0 1.5rem 1.5rem 0;
+        height: 100dvh
+      }
+
+      .backdrop {
+        display: none
+      }
+
+      .menu-toggle {
+        display: none
+      }
+
+      .main {
+        padding: 30px
+      }
+
+      .search-input {
+        width: min(32ch, 40%)
+      }
+
+      .top-bar h2 {
+        font-size: 1.5rem
+      }
+
+      .grid {
+        gap: 20px
+      }
+    }
+
+
+    @media (min-width:1280px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important
+      }
+    }
+
+
+    * {
+      -webkit-tap-highlight-color: transparent
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px
+    }
+
+
+    body.no-scroll {
+      overflow: hidden
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside id="sidebar" class="sidebar" aria-hidden="true">
+    <div class="sidebar-header">
+      <h1>GeniusFusion</h1>
+      <button class="close-sidebar" aria-label="Close menu" title="Close">×</button>
+    </div>
+    <nav>
+      <a href="#" class="active">🏠 Home</a>
+      <a href="#">🗓 Timelines</a>
+      <a href="#">💬 Public Chat</a>
+      <a href="#">🔒 Private Chat</a>
+      <a href="#">👤 Accounts</a>
+      <a href="#">📇 Contacts</a>
+      <a href="#">🏢 Companies</a>
+      <a href="#">🧑‍🤝‍🧑 People</a>
+      <a href="#">✉ Message</a>
+      <a href="#">📋 Lists</a>
+      <a href="#">🛠 Support</a>
+      <a href="#">⚙ Settings</a>
+    </nav>
+  </aside>
+
+
+  <div id="backdrop" class="backdrop" hidden></div>
+
+
+  <main class="main">
+    <div class="top-bar">
+      <div class="top-left">
+        <button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"
+          title="Menu">☰</button>
+        <h2>Home</h2>
+      </div>
+      <div class="buttons">
+        <button class="btn secondary" type="button">Invite member</button>
+        <button class="btn primary" type="button">+ Create New</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="active" role="tab" aria-selected="true">Recently Viewed</button>
+      <button role="tab" aria-selected="false">Shared Files</button>
+      <button role="tab" aria-selected="false">Shared Projects</button>
+    </div>
+
+
+    <div class="search-box">
+      <input class="search-input" type="text" placeholder="Search" aria-label="Search" />
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <img loading="lazy" src="./WhatsApp Image 2025-08-12 at 16.05.11_44b2d9f4.jpg" alt="Blueprint Dashboard" />
+        <div class="content">
+          <h3>Blueprint - Dashboard</h3>
+          <p>1 Day Ago</p>
+        </div>
+      </div>
+      <div class="card">
+        <img loading="lazy" src="./WhatsApp Image 2025-08-12 at 16.32.40_2f49e6f0.jpg" alt="3D Animation Shopping" />
+        <div class="content">
+          <h3>3D Animation - Shopping</h3>
+          <p>3 Days Ago</p>
+        </div>
+      </div>
+      <div class="card">
+        <img loading="lazy" src="./WhatsApp Image 2025-08-12 at 16.05.11_af90e03a.jpg" alt="Product Delivery" />
+        <div class="content">
+          <h3>Product Delivery</h3>
+          <p>5 Days Ago</p>
+        </div>
+      </div>
+      <div class="card">
+        <img loading="lazy" src="./WhatsApp Image 2025-08-12 at 16.05.11_b23b98ea.jpg" alt="Beach Vacation" />
+        <div class="content">
+          <h3>Beach Vacation</h3>
+          <p>5 Days Ago</p>
+        </div>
+      </div>
+      <div class="card">
+        <img loading="lazy" src="./WhatsApp Image 2025-08-12 at 16.05.11_c0b13b5a.jpg" alt="Spring Festival" />
+        <div class="content">
+          <h3>Spring Festival</h3>
+          <p>6 Days Ago</p>
+        </div>
+      </div>
+      <div class="card">
+        <img loading="lazy" src="./WhatsApp Image 2025-08-12 at 16.05.11_effbf545.jpg" alt="Dashboard Layout" />
+        <div class="content">
+          <h3>Dashboard Layout</h3>
+          <p>8 Days Ago</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+
+    document.querySelectorAll('.tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tabs button').forEach(b => {
+          b.classList.remove('active'); b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      });
+    });
+
+
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menuToggle');
+    const closeBtn = document.querySelector('.close-sidebar');
+    const backdrop = document.getElementById('backdrop');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('no-scroll');
+      backdrop.hidden = false; backdrop.classList.add('show');
+      menuToggle.setAttribute('aria-expanded', 'true');
+
+      const firstLink = sidebar.querySelector('nav a');
+      firstLink && firstLink.focus();
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('no-scroll');
+      backdrop.classList.remove('show');
+
+      setTimeout(() => { backdrop.hidden = true; }, 200);
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.focus();
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = sidebar.classList.contains('open');
+      isOpen ? closeSidebar() : openSidebar();
+    });
+    closeBtn.addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
+    });
+  </script>
+</body>
+
+</html>
